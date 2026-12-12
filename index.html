@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Capstone checklist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f0f8);--mut:light-dark(#4b5d73,#9fb3c8);--line:light-dark(#dbe5ee,#1f3550);--card:light-dark(#f3f8fc,#10233a);--band:light-dark(#4fb3e8,#123a5c);--bink:light-dark(#10223a,#f2f8ff);--acc:#ff7a1a;--ok:light-dark(#10223a,#4fb3e8);--flash:light-dark(#fff1c2,#4a3a10)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Outfit,Inter,sans-serif;font-weight:600;margin:0;line-height:1.05}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+[hidden]{display:none!important}
+header{background:var(--band);color:var(--bink);padding:36px 0 28px}
+header h1{font-size:clamp(32px,6vw,52px)}
+header p{margin:8px 0 0}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.fig b{display:block;font:600 clamp(30px,5vw,44px)/1 Outfit,sans-serif}
+.fig span{font-size:14px}
+.fig.next b{font-size:clamp(18px,2.6vw,22px);line-height:1.2;padding-top:6px}
+.bar{height:10px;background:color-mix(in srgb,var(--bink) 18%,transparent);border-radius:5px;overflow:hidden;margin-top:22px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .4s}
+.banner{background:var(--acc);color:#10223a;padding:14px 20px;font-weight:600}
+.login{max-width:380px;margin:50px auto;padding:0 20px;display:grid;gap:12px}
+.login label{font-size:14px;color:var(--mut)}
+.login input{border:1px solid var(--line)}
+.login button,.add button{min-height:44px;padding:0 18px;border-radius:8px;border:0;background:var(--ink);color:var(--bg);font:600 15px Inter,sans-serif;cursor:pointer}
+.err{color:var(--acc);font-weight:600;min-height:1.5em}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.tools button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.live{margin-left:auto;font-size:14px;color:var(--mut);display:flex;align-items:center;gap:8px}
+.live i{width:10px;height:10px;border-radius:50%;background:#e8a317}
+.live.on i{background:#2fae5b}
+.live button{min-height:36px;border-radius:18px}
+section{padding:26px 0 6px}
+section h2{font-size:24px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+section h2 small{font:500 14px Inter,sans-serif;color:var(--mut)}
+.pbar{height:4px;background:var(--line);border-radius:2px;margin:10px 0 8px}
+.pbar i{display:block;height:100%;background:var(--ok);border-radius:2px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) 120px 160px 64px 44px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);transition:background .8s}
+.row.flash{background:var(--flash);transition:none}
+.row.done .t{text-decoration:line-through;color:var(--mut)}
+.row.late input[type=date]{color:var(--acc);font-weight:600}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:transparent;border:1px solid transparent;border-radius:8px;padding:8px;min-height:44px;width:100%}
+input:hover,select:hover,textarea:hover{border-color:var(--line)}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+input[type=checkbox]{width:24px;height:24px;min-height:0;margin:10px;accent-color:var(--band);cursor:pointer}
+.ib{min-height:44px;border:0;background:none;color:var(--mut);cursor:pointer;font:500 14px Inter,sans-serif;border-radius:8px}
+.ib:hover{background:var(--card);color:var(--ink)}
+.ib.has{color:var(--ink);font-weight:600}
+.ib.warn{color:var(--acc);font-weight:600}
+.notes{grid-column:2/-1}
+.notes textarea{background:var(--card);border-color:var(--line);min-height:80px}
+.notes small{color:var(--mut);font-size:13px}
+.add{display:flex;gap:8px;padding:10px 0 4px}
+.add input{border:1px dashed var(--line)}
+footer{padding:30px 0 50px;font-size:14px;color:var(--mut)}
+@media(max-width:700px){.figs{grid-template-columns:1fr 1fr}.fig.next{grid-column:1/-1}.row{grid-template-columns:44px minmax(0,1fr) 64px 44px;grid-template-areas:"c t n x" ". o d d"}.row>:nth-child(1){grid-area:c}.row>:nth-child(2){grid-area:t}.row>:nth-child(3){grid-area:o}.row>:nth-child(4){grid-area:d}.row>:nth-child(5){grid-area:n}.row>:nth-child(6){grid-area:x}.notes{grid-column:1/-1}.live{margin-left:0;width:100%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="banner" id="banner" hidden>Not connected yet: add the Supabase URL and publishable key near the top of the script in index.html, then redeploy.</div>
+<header><div class="wrap">
+<h1>Capstone checklist</h1>
+<p>115812 Action Learning Project · Ergaris Academy · Cameron and Ahmed</p>
+<div class="figs" id="figs"></div>
+<div class="bar"><i id="bar"></i></div>
+</div></header>
+
+<form class="login" id="login" hidden>
+<h2>Sign in</h2>
+<label for="em">Email</label><input id="em" type="email" autocomplete="username" required>
+<label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
+<button>Sign in</button>
+<div class="err" id="lerr"></div>
+</form>
+
+<div class="wrap" id="app" hidden>
+<div class="tools" id="tools"></div>
+<div id="list"></div>
+<footer>Ticks, owners and dates save straight away. Task names and notes save when you click out of the box. Changes appear for everyone within a second or two. All deadlines are NZ time.</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+// ===== Paste your two values here (Supabase > Project Settings > API) =====
+const SUPABASE_URL = "https://tfoinbhtnxjzcgzykkan.supabase.co";
+const SUPABASE_KEY = "sb_publishable_So3oAp-l__Xro7Qtv1IZ6Q_oy3NbUCN";
+// ==========================================================================
+
+const $=s=>document.querySelector(s);
+const PH=[['setup','Set-up'],['scope','Discovery and scope'],['test','Testing, weeks 6 to 9'],['report','Report, weeks 10 to 12'],['present','Presentation and wrap-up']];
+const OWN=['Cameron','Ahmed','Both'];
+const FIL=[['all','All'],['open','Open'],['Cameron','Cameron'],['Ahmed','Ahmed'],['late','Overdue']];
+const REPORT_DUE='2027-01-31';
+let sb=null,me='',tasks=[],filter='all',open=new Set(),arm=null,live=false,pending=false;
+try{filter=localStorage.getItem('ccFilter')||'all';open=new Set(JSON.parse(localStorage.getItem('ccOpen')||'[]'))}catch(e){}
+const keep=()=>{try{localStorage.setItem('ccFilter',filter);localStorage.setItem('ccOpen',JSON.stringify([...open]))}catch(e){}};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const d0=new Date(),today=d0.getFullYear()+'-'+pad(d0.getMonth()+1)+'-'+pad(d0.getDate());
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const fmt=s=>pd(s).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const late=t=>!t.done&&t.due&&t.due<today;
+const who=e=>e?e.split('@')[0]:'';
+const sorted=a=>[...a].sort((x,y)=>(x.due||'9999')<(y.due||'9999')?-1:(x.due||'9999')>(y.due||'9999')?1:x.position-y.position);
+function show(t){
+  if(filter==='open')return!t.done;
+  if(filter==='late')return late(t);
+  if(filter==='Cameron'||filter==='Ahmed')return t.owner===filter||t.owner==='Both';
+  return true;
+}
+function figs(){
+  const done=tasks.filter(t=>t.done).length,pct=tasks.length?Math.round(done/tasks.length*100):0;
+  const nx=sorted(tasks.filter(t=>!t.done&&t.due))[0];
+  const days=Math.max(0,Math.round((pd(REPORT_DUE)-pd(today))/864e5));
+  $('#figs').innerHTML=`<div class="fig"><b>${pct}%</b><span>done, ${done} of ${tasks.length}</span></div>
+<div class="fig"><b>${days}</b><span>days to report deadline</span></div>
+<div class="fig next"><b>${nx?esc(nx.title):'Nothing due'}</b><span>${nx?'Next due '+fmt(nx.due)+' · '+esc(nx.owner):'All dated items done'}</span></div>`;
+  $('#bar').style.width=pct+'%';
+}
+function row(t){
+  const n=open.has(t.id);
+  return `<div class="row${t.done?' done':''}${late(t)?' late':''}" data-id="${esc(t.id)}">
+<input type="checkbox" data-f="done" aria-label="Done" ${t.done?'checked':''}>
+<input class="t" data-f="title" value="${esc(t.title)}" aria-label="Task">
+<select data-f="owner" aria-label="Owner">${OWN.map(o=>`<option${o===t.owner?' selected':''}>${o}</option>`).join('')}</select>
+<input type="date" data-f="due" value="${esc(t.due||'')}" aria-label="Due date">
+<button class="ib${t.notes?' has':''}" data-act="notes" aria-expanded="${n}">${t.notes?'Note':'+ Note'}</button>
+<button class="ib${arm===t.id?' warn':''}" data-act="del" aria-label="Remove task">${arm===t.id?'Sure?':'✕'}</button>
+${n?`<div class="notes"><textarea data-f="notes" aria-label="Notes" placeholder="Notes, links, who you spoke to">${esc(t.notes)}</textarea>${t.updated_by?`<small>Last edited by ${esc(who(t.updated_by))}</small>`:''}</div>`:''}
+</div>`;
+}
+function render(){
+  figs();
+  $('#tools').innerHTML=FIL.map(([k,l])=>`<button data-fil="${k}" aria-pressed="${filter===k}">${l}${k==='late'?' ('+tasks.filter(late).length+')':''}</button>`).join('')
+   +`<span class="live${live?' on':''}" id="live"><i></i><span>${live?'Live':'Reconnecting'}</span> · ${esc(who(me))} <button data-act="out">Sign out</button></span>`;
+  $('#list').innerHTML=PH.map(([k,l])=>{
+    const its=tasks.filter(t=>t.phase===k),d=its.filter(t=>t.done).length,vis=sorted(its.filter(show));
+    return `<section><h2>${l}<small>${d} of ${its.length} done</small></h2>
+<div class="pbar"><i style="width:${its.length?d/its.length*100:0}%"></i></div>
+${vis.map(row).join('')||'<p style="color:var(--mut);margin:8px 0">Nothing to show with this filter.</p>'}
+<form class="add" data-ph="${k}"><input name="t" placeholder="Add a task to ${l.split(',')[0].toLowerCase()}" aria-label="New task"><button>Add</button></form></section>`;
+  }).join('');
+}
+// Re-render without stealing the cursor from someone mid-typing.
+const editing=()=>{const a=document.activeElement;return a&&$('#list').contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)};
+function safeRender(){if(editing()){pending=true;figs()}else{pending=false;render()}}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pending&&!editing())safeRender()},50));
+function patch(t,flash){
+  const el=document.querySelector(`.row[data-id="${CSS.escape(t.id)}"]`);
+  if(!el){safeRender();return}
+  el.querySelectorAll('[data-f]').forEach(f=>{
+    if(f===document.activeElement)return;
+    const v=t[f.dataset.f];
+    if(f.type==='checkbox')f.checked=!!v;else f.value=v??'';
+  });
+  el.classList.toggle('done',t.done);el.classList.toggle('late',!!late(t));
+  if(flash){el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),900)}
+  figs();
+}
+function setLive(v){live=v;const l=$('#live');if(l){l.classList.toggle('on',v);l.querySelector('span').textContent=v?'Live':'Reconnecting'}}
+function oops(msg){const l=$('#live span');if(l)l.textContent=msg}
+
+async function save(t,fields){
+  Object.assign(t,fields,{updated_by:me});
+  const {error}=await sb.from('tasks').update({...fields,updated_at:new Date().toISOString(),updated_by:me}).eq('id',t.id);
+  if(error){oops('Could not save: '+error.message);load()}
+}
+async function load(){
+  const {data,error}=await sb.from('tasks').select('*');
+  if(error){oops('Could not load: '+error.message);return}
+  tasks=data;safeRender();
+}
+function onChange(p){
+  if(p.eventType==='DELETE'){tasks=tasks.filter(t=>t.id!==p.old.id);safeRender();return}
+  const n=p.new,i=tasks.findIndex(t=>t.id===n.id),mine=n.updated_by===me;
+  if(i<0){tasks.push(n);safeRender();return}
+  const old=tasks[i],moved=old.phase!==n.phase||old.due!==n.due;
+  tasks[i]=n;
+  if(moved&&filter!=='late')safeRender();else if(mine)figs();else patch(n,true);
+}
+async function start(session){
+  me=session.user.email;
+  $('#login').hidden=true;$('#app').hidden=false;
+  await load();render();
+  sb.channel('tasks').on('postgres_changes',{event:'*',schema:'public',table:'tasks'},onChange)
+    .subscribe(st=>{setLive(st==='SUBSCRIBED');if(st==='SUBSCRIBED')load()});
+}
+
+document.addEventListener('change',e=>{
+  const f=e.target.dataset.f,row=e.target.closest('.row');if(!f||!row)return;
+  const t=tasks.find(x=>x.id===row.dataset.id);if(!t)return;
+  let v=f==='done'?e.target.checked:e.target.value;
+  if(f==='due'&&!v)v=null;
+  if(f==='title'&&!v.trim()){e.target.value=t.title;return}
+  if(t[f]===v)return;
+  save(t,{[f]:v});
+  if(f==='done'){row.classList.toggle('done',v)}
+  row.classList.toggle('late',!!late(t));figs();
+});
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.fil){filter=b.dataset.fil;keep();render();return}
+  if(b.dataset.act==='out'){await sb.auth.signOut();location.reload();return}
+  const row=b.closest('.row');if(!row)return;
+  const t=tasks.find(x=>x.id===row.dataset.id);if(!t)return;
+  if(b.dataset.act==='notes'){open.has(t.id)?open.delete(t.id):open.add(t.id);keep();render();const ta=document.querySelector(`.row[data-id="${CSS.escape(t.id)}"] textarea`);ta&&ta.focus()}
+  if(b.dataset.act==='del'){
+    if(arm===t.id){arm=null;tasks=tasks.filter(x=>x!==t);render();
+      const {error}=await sb.from('tasks').delete().eq('id',t.id);if(error){oops('Could not delete: '+error.message);load()}}
+    else{arm=t.id;render();setTimeout(()=>{if(arm===t.id){arm=null;safeRender()}},4000)}
+  }
+});
+document.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(e.target.id==='login'){
+    $('#lerr').textContent='';
+    const {data,error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});
+    if(error){$('#lerr').textContent=error.message;return}
+    start(data.session);return;
+  }
+  const title=e.target.t.value.trim();if(!title)return;
+  const ph=e.target.dataset.ph,pos=Math.max(0,...tasks.map(t=>t.position||0))+1;
+  e.target.t.value='';
+  const {data,error}=await sb.from('tasks').insert({phase:ph,position:pos,title,owner:'Both',updated_by:me}).select().single();
+  if(error){oops('Could not add: '+error.message);return}
+  if(!tasks.some(t=>t.id===data.id)){tasks.push(data);safeRender()}
+});
+
+(async()=>{
+  figs();
+  if(SUPABASE_URL.startsWith('YOUR')||!window.supabase){$('#banner').hidden=false;return}
+  sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  const {data:{session}}=await sb.auth.getSession();
+  if(session)start(session);else $('#login').hidden=false;
+})();
+}
+</script>
+</body>
+</html>
